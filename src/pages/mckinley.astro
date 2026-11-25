@@ -1,0 +1,101 @@
+---
+/*
+ * McKinley tier page for the High Net Worth Meta campaign (owner, 2026-11-25).
+ * Ad: "HNW | McKinley | Hotel | $144,295". The ad leads with the price and
+ * says what the McKinley is not; this page repeats both before anything else.
+ *
+ * Every spec is from papagovans.com/mckinley/ as of 2026-11-25. The McKinley
+ * has no indoor shower, so no photo here shows one.
+ */
+import AdLanding from "../components/AdLanding.astro";
+---
+
+<AdLanding
+	slug="mckinley"
+	title="The McKinley, From $144,295 With The Van | Papago Vans"
+	description="The McKinley camper van starts at $144,295, van included. A real bed, a kitchen, solar and hot water, built to order in Mesa, AZ."
+	hero={{
+		img: "/lp/tiers/mckinley.webp",
+		alt: "A white Papago McKinley build on a Ford Transit, sliding door open, parked on a desert road",
+		eyebrow: "The McKinley · The Happy Camper",
+		h1: "Never Pay For A Hotel Room Again.\n*From $144,295*, Van Included.",
+		sub: "A real bed, a kitchen, solar power and hot water, built to order in Mesa, Arizona. Made for long weekends and short trips.",
+		checks: [
+			"$69,295 build + $75,000 Sprinter allowance",
+			"Full-size memory foam bed, 3 cu ft fridge, 23 gallons of fresh water",
+			"Not an off-grid rig: AGM power, no indoor shower",
+		],
+	}}
+	pairs={[
+		{
+			problem: "The hotel is never where you actually wanted to be.",
+			solution: "Your bed parks where the view is.",
+			body: "Hotels sit by the highway exit, checkout is at 11, and the car gets repacked every morning. The McKinley goes where you were headed and stays as long as you like.",
+		},
+		{
+			problem: "You want to know the price before you call.",
+			solution: "It starts at $144,295, van included.",
+			body: "That is a $69,295 build plus a $75,000 Mercedes-Benz Sprinter allowance. On a Ford Transit or Ram ProMaster it starts lower, because those vans cost less.",
+		},
+		{
+			problem: "Nobody wants to find out what is missing after the deposit.",
+			solution: "Here is what the McKinley is not.",
+			body: "Power is AGM, not lithium. It cools with an evaporative cooler, not air conditioning. There is an outdoor rinse shower, but the indoor shower starts at the Zion.",
+		},
+	]}
+	showcaseH2="We turn Sprinter, Transit and ProMaster vans into homes you can drive."
+	photos={[
+		{ img: "/lp/inside/ret-2.webp", alt: "A made bed across the back of the van under a pine ceiling, rear window open on the view" },
+		{ img: "/lp/inside/adv-3.webp", alt: "An induction cooktop in a butcher block counter, looking forward to the cab of a Ford Transit" },
+		{ img: "/lp/inside/ret-7.webp", alt: "A Ford Transit build: bed across the back, cabinets and counter along the side" },
+		{ img: "/lp/inside/adv-1.webp", alt: "A Ford Transit build seen through open rear doors: bed on top, gear garage below" },
+		{ img: "/lp/inside/ret-3.webp", alt: "A bed with sunrise pillows, the rear window framing the Arizona desert" },
+		{ img: "/lp/inside/adv-5.webp", alt: "An L-shaped galley with undermount sink and induction cooktop behind the swivelled front seats" },
+		{ img: "/lp/inside/ret-5.webp", alt: "A long bed and turquoise cabinets looking forward to the cab" },
+		{ img: "/lp/inside/adv-8.webp", alt: "A Sprinter's rear doors open on a bed platform over the garage" },
+	]}
+	reviews={[
+		{ name: "Mike and Melanie", quote: "There is absolutely no way that we could have found a better company to build out our custom dream van to see the USA. Hands down, they're the best in the business." },
+		{ name: "Wendy F.", quote: "We have been 100% happy right from our beginning inquiry phone call to waving goodbye as we drove our newly finished custom van out the driveway." },
+		{ name: "Michael V.", quote: "Great van conversion place. Veteran owned. Quality service, and they build things to last." },
+	]}
+	included={{
+		h2: "What Comes In Every McKinley",
+		items: [
+			["Full-size memory foam bed", "With a garage underneath for big gear"],
+			["Kitchen", "Acacia butcher block, induction burner, stainless sink, 3 cu ft fridge-freezer"],
+			["300W of solar", "Feeding dual 200Ah AGM batteries"],
+			["2500W inverter", "Two 110V outlets with USB-A and USB-C"],
+			["Charges while you drive", "Battery isolator, plus a shore power hookup"],
+			["Hot water", "Bosch water heater and a rear outdoor shower"],
+			["23 gallons of fresh water", "Sized for short trips"],
+			["Cassette toilet", "5 gallons, easy to empty"],
+			["Evaporative cooler", "Fresair, plus a Maxxair roof fan"],
+			["Swivel front seats", "And an adjustable Lagun table"],
+			["Dimmable LED lighting", "Recessed in a stained wood ceiling"],
+			["Safety", "Gas and carbon monoxide detection, fire extinguisher"],
+		],
+	}}
+	faqs={[
+		{ q: "What does $144,295 include?", a: "A $69,295 McKinley build plus a $75,000 allowance for a Mercedes-Benz Sprinter. You buy the van direct through one of our dealers. A Ford Transit averages $57,000 and a Ram ProMaster $56,000, so on those vans the McKinley starts lower." },
+		{ q: "What does the McKinley not have?", a: "An indoor shower, lithium power, air conditioning and a cabin heater. It has an outdoor rinse shower, AGM batteries and an evaporative cooler. The indoor shower, lithium power and the Espar heater start at the Zion." },
+		{ q: "Who is the McKinley for?", a: "People who take long weekends and short trips and want a real bed and kitchen without paying for systems built for weeks off-grid." },
+		{ q: "Can I add things to it?", a: "Yes. Every Papago is custom. Add lithium batteries, more solar, an induction stovetop, window covers or an off-road package, and we will price each one with you." },
+		{ q: "Which vans do you build on?", a: "The Mercedes-Benz Sprinter, the Ford Transit and the Ram ProMaster." },
+		{ q: "Can we come see the shop?", a: "Please do. Tell us when you are coming and we will walk you through vans being built in Mesa." },
+		{ q: "What happens if something needs fixing?", a: "Every build carries our 1-year craftsmanship warranty, and our Service Department in Mesa handles repairs and upgrades." },
+	]}
+	close={{
+		h2: "Your Room Comes With You.",
+		p: "Tell us how you travel. We will price your McKinley, van included.",
+	}}
+	tier={{
+		name: "McKinley",
+		kicker: "The Happy Camper",
+		price: "$144,295",
+		split: "$69,295 build + $75,000 Mercedes-Benz Sprinter allowance",
+		copy: "All the essentials for short trips: a real bed, extra cabinet storage, an electric water heater, built-in water purification and an evaporative cooler.",
+		img: "/lp/tiers/mckinley.webp",
+		alt: "A Papago McKinley build on a Ford Transit in the Arizona desert",
+	}}
+/>

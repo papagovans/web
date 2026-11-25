@@ -117,6 +117,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .paths { background: var(--bone); padding: 84px 0; }
 .paths-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; max-width: 940px; margin: 40px auto 0; }
+.paths-grid.is-single { grid-template-columns: 1fr; max-width: 560px; }
 .path-card { position: relative; display: flex; flex-direction: column; background: #fff; border: 2px solid #e7e2d9; border-radius: var(--r-lg); padding: 34px 30px 30px; }
 .path-card.is-featured { border: 3px solid var(--gold); padding-top: 38px; }
 .path-flag { position: absolute; top: -13px; left: 30px; background: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; }

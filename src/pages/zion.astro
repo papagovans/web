@@ -1,0 +1,101 @@
+---
+/*
+ * Zion tier page for the High Net Worth Meta campaign (owner, 2026-11-25).
+ * Ad: "HNW | Zion | Hot shower | $161,795". The ad leads with the price and
+ * says what the Zion is not; this page repeats both before anything else.
+ *
+ * Every spec is from papagovans.com/zion/ as of 2026-11-25. The Zion has an
+ * indoor wet bath but no tiled shower and no air conditioning.
+ */
+import AdLanding from "../components/AdLanding.astro";
+---
+
+<AdLanding
+	slug="zion"
+	title="The Zion, From $161,795 With The Van | Papago Vans"
+	description="The Zion camper van starts at $161,795, van included. An indoor shower, lithium power and a cabin heater, built to order in Mesa, AZ."
+	hero={{
+		img: "/lp/tiers/zion.webp",
+		alt: "A Papago Zion build on a Mercedes-Benz Sprinter, sliding door open, among saguaros and desert hills",
+		eyebrow: "The Zion · The Adventure Seeker",
+		h1: "A Week Out, A Hot Shower Every Night.\n*From $161,795*, Van Included.",
+		sub: "An indoor shower, lithium power and a cabin heater for cold mornings, built to order in Mesa, Arizona. Made for week-long trips.",
+		checks: [
+			"$86,795 build + $75,000 Sprinter allowance",
+			"Indoor shower and toilet, 400Ah lithium, 33 gallons of fresh water",
+			"Not a months-off-grid rig: 300W solar, no air conditioning",
+		],
+	}}
+	pairs={[
+		{
+			problem: "Roughing it was fine at 25.",
+			solution: "Now the van has a hot shower inside.",
+			body: "The Zion has an indoor wet bath with a shower and toilet, a 4-gallon water heater, and an Espar heater that warms the cabin before you get out of bed.",
+		},
+		{
+			problem: "You want to know the price before you call.",
+			solution: "It starts at $161,795, van included.",
+			body: "That is an $86,795 build plus a $75,000 Mercedes-Benz Sprinter allowance. On a Ford Transit or Ram ProMaster it starts lower, because those vans cost less.",
+		},
+		{
+			problem: "Nobody wants to find out what is missing after the deposit.",
+			solution: "Here is what the Zion is not.",
+			body: "It is built for week-long trips with the odd night on shore power, not months off-grid. It cools with an evaporative cooler, not air conditioning. For A/C and more solar, look at the Olympus.",
+		},
+	]}
+	showcaseH2="We turn Sprinter, Transit and ProMaster vans into homes you can drive."
+	photos={[
+		{ img: "/lp/inside/ret-4.webp", alt: "A butcher block counter leading back to a shower, pine ceiling and warm lighting" },
+		{ img: "/lp/inside/ret-2.webp", alt: "A made bed across the back of the van under a pine ceiling, rear window open on the view" },
+		{ img: "/lp/inside/adv-3.webp", alt: "An induction cooktop in a butcher block counter, looking forward to the cab of a Ford Transit" },
+		{ img: "/lp/inside/ret-3.webp", alt: "A bed with sunrise pillows, the rear window framing the Arizona desert" },
+		{ img: "/lp/inside/adv-5.webp", alt: "An L-shaped galley with undermount sink and induction cooktop behind the swivelled front seats" },
+		{ img: "/lp/inside/ret-6.webp", alt: "A farmhouse faucet over a sink with a cutting board cover, induction cooktop beside it" },
+		{ img: "/lp/inside/adv-1.webp", alt: "A Ford Transit build seen through open rear doors: bed on top, gear garage below" },
+		{ img: "/lp/inside/adv-8.webp", alt: "A Sprinter's rear doors open on a bed platform over the garage" },
+	]}
+	reviews={[
+		{ name: "Mike and Melanie", quote: "There is absolutely no way that we could have found a better company to build out our custom dream van to see the USA. Hands down, they're the best in the business." },
+		{ name: "Debi L.", quote: "I was very anxious since I was not in the same state, but they went above and beyond my wildest dreams and created an absolutely stunning van for me." },
+		{ name: "Wendy F.", quote: "We have been 100% happy right from our beginning inquiry phone call to waving goodbye as we drove our newly finished custom van out the driveway." },
+	]}
+	included={{
+		h2: "What Comes In Every Zion",
+		items: [
+			["Indoor wet bath", "Shower and hot/cold flushing toilet"],
+			["Hot water", "4-gallon electric heater, plus a hot and cold outdoor shower"],
+			["Espar cabin heater", "Diesel or gasoline, warm while parked or driving"],
+			["400Ah lithium", "With 300W of solar and an MPPT controller"],
+			["Charges while you drive", "40A DC-DC charger, plus shore power"],
+			["2500W inverter and charger", "Three 110V outlets with USB-A and USB-C"],
+			["33 gallons of fresh water", "For a week out without refilling every day"],
+			["Kitchen", "Acacia butcher block, induction cooktop, undermount sink, 3 cu ft fridge-freezer"],
+			["Full-size memory foam bed", "With a garage underneath for big gear"],
+			["Bigger windows", "T-Vent on the sliding door and a bunk window"],
+			["Evaporative cooler", "Fresair, plus a Maxxair Deluxe roof fan with remote"],
+			["Swivel front seats", "And an adjustable Lagun table"],
+		],
+	}}
+	faqs={[
+		{ q: "What does $161,795 include?", a: "An $86,795 Zion build plus a $75,000 allowance for a Mercedes-Benz Sprinter. You buy the van direct through one of our dealers. A Ford Transit averages $57,000 and a Ram ProMaster $56,000, so on those vans the Zion starts lower." },
+		{ q: "What does the Zion not have?", a: "Air conditioning, 400W of solar and a tiled shower. It cools with an evaporative cooler and runs on 300W of solar, which suits week-long trips with the odd night on shore power. Rooftop A/C and 400W start at the Olympus." },
+		{ q: "Is the shower really inside?", a: "Yes. The Zion has an indoor wet bath with a shower and a flushing toilet, plus an outdoor shower at the back with hot and cold water." },
+		{ q: "Can I add things to it?", a: "Yes. Every Papago is custom. Add more solar, premium insulation, window covers or an off-road package, and we will price each one with you." },
+		{ q: "Which vans do you build on?", a: "The Mercedes-Benz Sprinter, the Ford Transit and the Ram ProMaster." },
+		{ q: "Can we come see the shop?", a: "Please do. Tell us when you are coming and we will walk you through vans being built in Mesa." },
+		{ q: "What happens if something needs fixing?", a: "Every build carries our 1-year craftsmanship warranty, and our Service Department in Mesa handles repairs and upgrades." },
+	]}
+	close={{
+		h2: "See The Country Without Roughing It.",
+		p: "Tell us how you travel. We will price your Zion, van included.",
+	}}
+	tier={{
+		name: "Zion",
+		kicker: "The Adventure Seeker",
+		price: "$161,795",
+		split: "$86,795 build + $75,000 Mercedes-Benz Sprinter allowance",
+		copy: "For week-long trips with the odd night on shore power: an Espar cabin heater, lithium power, an indoor shower and bigger windows.",
+		img: "/lp/tiers/zion.webp",
+		alt: "A Papago Zion build on a Mercedes-Benz Sprinter in the Arizona desert",
+	}}
+/>

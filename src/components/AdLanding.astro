@@ -17,7 +17,11 @@
  * so copy says "the van", never "the Sprinter", except where a photo shows one.
  *
  * Pricing (owner, 2026-10-01): no dollar figures, only "Custom builds, van
- * included", while the site moves back to its old tier prices. No build
+ * included", while the site moves back to its old tier prices. Exception
+ * (owner, 2026-11-25): the four tier pages (mckinley, zion, olympus,
+ * el-capitan) lead with the tier's starting price, the same number the High
+ * Net Worth ads show, copied from papagovans.com/van-conversion-build-tiers/.
+ * When the site's tier prices change, change those pages and the ads. No build
  * timelines anywhere, by owner decision 2026-09-25. Anything Tim's brief marks [CONFIRM] stays off these pages.
  */
 
@@ -40,10 +44,13 @@ interface Props {
 	included: { h2: string; items: [string, string][] };
 	faqs: { q: string; a: string }[];
 	close: { h2: string; p: string };
+	/** A tier page: What It Costs shows this one build and its starting price
+	    instead of the Tailored and Bespoke cards. */
+	tier?: { name: string; kicker: string; price: string; split: string; copy: string; img: string; alt: string };
 }
 
 const {
-	slug, title, description, hero, pairs, photos, reviews, included, faqs, close,
+	slug, title, description, hero, pairs, photos, reviews, included, faqs, close, tier,
 	showcaseH2 = "We transform Sprinter, Transit and ProMaster vans into lean, mean touring machines.",
 } = Astro.props;
 
@@ -153,11 +160,34 @@ const paths = [
 		<section class="paths">
 			<div class="wrap">
 				<h2 class="section-title">What It Costs</h2>
+				{tier ? (
+				<p class="section-lede">
+					The {tier.name} is built by hand in Mesa, on a Mercedes-Benz Sprinter,
+					Ford Transit or Ram ProMaster. The starting price includes the van, and
+					every add-on is priced with you before you commit.
+				</p>
+				) : (
 				<p class="section-lede">
 					Two ways to build, both by hand in Mesa, on a Mercedes-Benz Sprinter,
 					Ford Transit or Ram ProMaster. Every price includes the van, so the
 					number is the whole number.
 				</p>
+				)}
+				{tier ? (
+				<div class="paths-grid is-single">
+					<article class="path-card is-featured">
+						<img class="path-img" src={tier.img} alt={tier.alt} loading="lazy" decoding="async" />
+						<p class="path-kicker">{tier.kicker}</p>
+						<h3 class="path-name">{tier.name}</h3>
+						<p class="path-copy">{tier.copy}</p>
+						<div class="path-foot">
+							<p class="path-range-label">Starts at</p>
+							<p class="path-range">{tier.price}</p>
+							<p class="path-copy">{tier.split}. A Ford Transit averages $57,000 and a Ram ProMaster $56,000, so those builds start lower. You buy the van direct through one of our dealers.</p>
+						</div>
+					</article>
+				</div>
+				) : (
 				<div class="paths-grid">
 					{paths.map((p) => (
 						<article class={p.featured ? "path-card is-featured" : "path-card"}>
@@ -173,6 +203,7 @@ const paths = [
 						</article>
 					))}
 				</div>
+				)}
 				<p class="paths-note">Financing available for the van and the build together, or the build on its own.</p>
 			</div>
 		</section>

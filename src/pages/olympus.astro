@@ -1,0 +1,101 @@
+---
+/*
+ * Olympus tier page for the High Net Worth Meta campaign (owner, 2026-11-25).
+ * Ad: "HNW | Olympus | Road to dirt | $183,595". The ad leads with the price
+ * and says what the Olympus is not; this page repeats both before anything else.
+ *
+ * Every spec is from papagovans.com/olympus/ as of 2026-11-25. 400W of solar
+ * is "installed if space allows" on that page, so it says so here too.
+ */
+import AdLanding from "../components/AdLanding.astro";
+---
+
+<AdLanding
+	slug="olympus"
+	title="The Olympus, From $183,595 With The Van | Papago Vans"
+	description="The Olympus camper van starts at $183,595, van included. Lithium power, 400W of solar, air conditioning and an indoor shower, built to order in Mesa, AZ."
+	hero={{
+		img: "/lp/tiers/olympus.webp",
+		alt: "A silver Papago Olympus build on a Mercedes-Benz Sprinter, sliding door open, parked on desert gravel",
+		eyebrow: "The Olympus · The Traveling Nomad",
+		h1: "Park Where The View Is. Stay As Long As You Like.\n*From $183,595*, Van Included.",
+		sub: "Lithium power, high-output solar, rooftop air conditioning and an indoor shower, built to order in Mesa, Arizona. Our most popular build.",
+		checks: [
+			"$108,595 build + $75,000 Sprinter allowance",
+			"400Ah lithium, 400W solar, 12V A/C, Espar heater, indoor shower",
+			"Not our luxury tier: tiled showers are on the El Capitan",
+		],
+	}}
+	pairs={[
+		{
+			problem: "Campgrounds book up, and the good spots have no hookups.",
+			solution: "The Olympus does not need one.",
+			body: "400Ah of lithium and up to 400W of solar run the lights, the fridge and a 12V rooftop air conditioner. A 40A DC-DC charger tops it up while you drive.",
+		},
+		{
+			problem: "You want to know the price before you call.",
+			solution: "It starts at $183,595, van included.",
+			body: "That is a $108,595 build plus a $75,000 Mercedes-Benz Sprinter allowance. On a Ford Transit or Ram ProMaster it starts lower, because those vans cost less.",
+		},
+		{
+			problem: "Nobody wants to find out what is missing after the deposit.",
+			solution: "Here is what the Olympus is not.",
+			body: "It is not our luxury tier. Tiled showers, custom backsplashes and 800Ah of lithium are on the El Capitan. The full 400W of solar goes on if the roof has room.",
+		},
+	]}
+	showcaseH2="We turn Sprinter, Transit and ProMaster vans into homes you can drive."
+	photos={[
+		{ img: "/lp/inside/adv-4.webp", alt: "A turquoise galley and dinette running the length of a Sprinter, cab seats at the far end" },
+		{ img: "/lp/inside/ret-4.webp", alt: "A butcher block counter leading back to a shower, pine ceiling and warm lighting" },
+		{ img: "/lp/inside/adv-2.webp", alt: "Papago's own control panel in a Ram ProMaster build: lights, battery monitor, inverter, water pump and hot water" },
+		{ img: "/lp/inside/ret-2.webp", alt: "A made bed across the back of the van under a pine ceiling, rear window open on the view" },
+		{ img: "/lp/inside/adv-5.webp", alt: "An L-shaped galley with undermount sink and induction cooktop behind the swivelled front seats" },
+		{ img: "/lp/inside/ret-3.webp", alt: "A bed with sunrise pillows, the rear window framing the Arizona desert" },
+		{ img: "/lp/inside/ret-6.webp", alt: "A farmhouse faucet over a sink with a cutting board cover, induction cooktop beside it" },
+		{ img: "/lp/inside/adv-8.webp", alt: "A Sprinter's rear doors open on a bed platform over the garage" },
+	]}
+	reviews={[
+		{ name: "Mike and Melanie", quote: "There is absolutely no way that we could have found a better company to build out our custom dream van to see the USA. Hands down, they're the best in the business." },
+		{ name: "Brian L.", quote: "There are a handful of van conversion companies in the Phoenix area but Papago is unique. If I ever plan to do another van conversion, I can't imagine doing it anywhere else." },
+		{ name: "Michael V.", quote: "Great van conversion place. Veteran owned. Quality service, and they build things to last." },
+	]}
+	included={{
+		h2: "What Comes In Every Olympus",
+		items: [
+			["400Ah lithium", "Built for extended off-grid use"],
+			["Up to 400W of solar", "40A MPPT charger, installed if space allows"],
+			["12V rooftop A/C", "Nomadic, with remote climate control"],
+			["Espar cabin heater", "Diesel or gasoline, built for cold-weather travel"],
+			["Indoor wet bath", "Shower and toilet, plus a rear outdoor shower"],
+			["Hot water", "4-gallon electric heater"],
+			["2500W inverter and charger", "Four 110V outlets with USB-A and USB-C"],
+			["Charges while you drive", "40A DC-DC charger, plus shore power"],
+			["33 gallons of fresh water", "For multi-day stays"],
+			["Kitchen", "Acacia butcher block, induction cooktop, undermount sink, 3 cu ft fridge-freezer"],
+			["Full insulation package", "For year-round temperature control"],
+			["Roof rack and ladder", "Plus side, bunk and T-Vent windows"],
+		],
+	}}
+	faqs={[
+		{ q: "What does $183,595 include?", a: "A $108,595 Olympus build plus a $75,000 allowance for a Mercedes-Benz Sprinter. You buy the van direct through one of our dealers. A Ford Transit averages $57,000 and a Ram ProMaster $56,000, so on those vans the Olympus starts lower." },
+		{ q: "What does the Olympus not have?", a: "A tiled shower, custom backsplash tile and 800Ah of lithium. Those are on the El Capitan. The Olympus has an indoor wet bath and 400Ah of lithium." },
+		{ q: "Does it really have air conditioning?", a: "Yes. A 12V Nomadic rooftop A/C unit with a remote, running from the lithium bank, plus an Espar heater for cold nights." },
+		{ q: "Can I add things to it?", a: "Yes. Every Papago is custom. Add premium insulation, window covers, an off-road package or wheels and tires, and we will price each one with you." },
+		{ q: "Which vans do you build on?", a: "The Mercedes-Benz Sprinter, the Ford Transit and the Ram ProMaster." },
+		{ q: "Can we come see the shop?", a: "Please do. Tell us when you are coming and we will walk you through vans being built in Mesa." },
+		{ q: "What happens if something needs fixing?", a: "Every build carries our 1-year craftsmanship warranty, and our Service Department in Mesa handles repairs and upgrades." },
+	]}
+	close={{
+		h2: "Freedom Without Roughing It.",
+		p: "Tell us how you travel. We will price your Olympus, van included.",
+	}}
+	tier={{
+		name: "Olympus",
+		kicker: "The Traveling Nomad",
+		price: "$183,595",
+		split: "$108,595 build + $75,000 Mercedes-Benz Sprinter allowance",
+		copy: "Our most popular build. Serious off-grid lithium power and high-output solar in a clean, minimal interior.",
+		img: "/lp/tiers/olympus.webp",
+		alt: "A Papago Olympus build on a Mercedes-Benz Sprinter in the Arizona desert",
+	}}
+/>
