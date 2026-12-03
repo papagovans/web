@@ -317,9 +317,12 @@ const paths = [
 					/* Owner 2026-10-22: a second, quieter signal for Meta to optimize on.
 					   Budget answered (every option is $140K+ now) and not paying with a
 					   full RV loan. The buyer sees nothing. Same rule as the main site's
-					   HubSpotForm.tsx; unreadable answers do not qualify. */
+					   HubSpotForm.tsx; unreadable answers do not qualify.
+					   Owner 2026-12-03: and a Yes to "Do you want to be contacted by our
+					   Client Advisor?" (van_journey_stage), the filter that closed 3.7%
+					   in the 2024 quiz. A form without the question still counts. */
 					const budget = get("budget_including_the_van"), pay = get("payment_plan");
-					if (budget && budget !== "Under $140K" && pay && !/RV loan/i.test(pay)) {
+					if (budget && budget !== "Under $140K" && pay && !/RV loan/i.test(pay) && (!stage || stage === "ready_to_talk")) {
 						window.fbq?.("trackCustom", "QualifiedLead", { content_name: slug }, { eventID: eventId + "-q" });
 						window.dataLayer.push({ event: "qualified_lead", form_name: "landing_page", landing_page: slug, event_id: eventId + "-q" });
 					}
