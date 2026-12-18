@@ -1,0 +1,100 @@
+---
+/*
+ * Year end offer page for the Meta ad "Year End | 10% Off | Limited Slots"
+ * (Jerry, 2026-12-18). The ad leads with 10% off and limited build slots;
+ * this page repeats both before anything else, on the same photo.
+ *
+ * Every offer term is copied from the email Jeremy and Tim approved on
+ * 2026-12-09 ("Your Exclusive Invitation"): 10% off any Papago build for new
+ * clients through December 31, build slots for summer, fall or winter
+ * 2027, initial quote by December 31, $2,500 deposit. Do not add terms the
+ * email does not have. The $190,000 example is the one dollar figure the
+ * owner approved for this offer; the rest of the page keeps the no-figures
+ * rule in AdLanding.astro.
+ *
+ * EXPIRES: the offer ends 2026-12-31. On January 1, pause the ad and redirect
+ * this path in vercel.json. The email said three slots; Jerry changed the ad
+ * and this page to "limited build slots" on 2026-12-18, so no count appears.
+ */
+import AdLanding from "../components/AdLanding.astro";
+---
+
+<AdLanding
+	slug="2026-year-end"
+	title="10% Off Any Papago Build Through December 31 | Papago Vans"
+	description="Through December 31, new clients take 10% off any Papago build. Limited build slots are open for summer, fall or winter 2027. First come, first served."
+	hero={{
+		img: "/lp/tiers/olympus.webp",
+		alt: "A silver Papago build on a Mercedes-Benz Sprinter, sliding door open, parked on desert gravel",
+		eyebrow: "Year End Offer · Ends December 31",
+		h1: "*10% Off* Any Papago Build.\nLimited Slots.",
+		sub: "Through December 31, new clients take 10% off any Papago build. On a $190,000 build, that is $19,000 back in your pocket. Limited build slots, for summer, fall or winter 2027.",
+		checks: [
+			"Receive your initial quote with us by December 31",
+			"Put down a $2,500 deposit to hold your slot",
+			"Your 10% is locked in",
+		],
+	}}
+	pairs={[
+		{
+			problem: "A custom van is not an impulse buy.",
+			solution: "On a $190,000 build, that is $19,000 back.",
+			body: "Through December 31, we are taking 10% off any Papago build for new clients. That is a lot of gas, campsites and tacos.",
+		},
+		{
+			problem: "Here is the catch.",
+			solution: "Build slots are limited.",
+			body: "They are open for summer, fall or winter 2027. First come, first served. When they are gone, so is the offer.",
+		},
+		{
+			problem: "How do you claim a slot?",
+			solution: "A quote and a $2,500 deposit.",
+			body: "Start with the form at the top of this page. Receive your initial quote with us by December 31, put down a $2,500 deposit to hold your slot, and your 10% is locked in.",
+		},
+	]}
+	photos={[
+		{ img: "/lp/inside/adv-1.webp", alt: "A Ford Transit build seen through open rear doors: bed on top, gear garage below" },
+		{ img: "/lp/inside/ret-1.webp", alt: "A tiled shower and toilet beside the bed in a Sprinter build" },
+		{ img: "/lp/inside/adv-2.webp", alt: "Papago's own control panel in a Ram ProMaster build: lights, battery monitor, inverter, water pump and hot water" },
+		{ img: "/lp/inside/ret-2.webp", alt: "A made bed across the back of the van under a pine ceiling, rear window open on the view" },
+		{ img: "/lp/inside/adv-4.webp", alt: "A turquoise galley and dinette running the length of a Sprinter, cab seats at the far end" },
+		{ img: "/lp/inside/ret-6.webp", alt: "A farmhouse faucet over a sink with a cutting board cover, induction cooktop beside it" },
+		{ img: "/lp/inside/adv-5.webp", alt: "An L-shaped galley with undermount sink and induction cooktop behind the swivelled front seats" },
+		{ img: "/lp/inside/ret-3.webp", alt: "A bed with sunrise pillows, the rear window framing the Arizona desert" },
+	]}
+	reviews={[
+		{ name: "Mike and Melanie", quote: "There is absolutely no way that we could have found a better company to build out our custom dream van to see the USA. Hands down, they're the best in the business." },
+		{ name: "Wendy F.", quote: "We have been 100% happy right from our beginning inquiry phone call to waving goodbye as we drove our newly finished custom van out the driveway." },
+		{ name: "Nicole P.", quote: "They listened to my wants and needs and helped me every step of the way to design my campervan exactly how I wanted it." },
+	]}
+	included={{
+		h2: "What Goes Into A Papago",
+		items: [
+			["Lithium power and solar", "400W or 600W on the roof, and it charges while you drive"],
+			["Heat and air conditioning", "Comfortable in the desert or the mountains"],
+			["Hot and cold running water", "Undermount sink, real plumbing"],
+			["A real kitchen", "Acacia butcher block counter, induction cooktop option"],
+			["Shower options", "Exterior shower on any build; indoor shower and toilet in most floor plans"],
+			["Custom cabinetry", "Built in our Mesa shop to fit your layout"],
+			["Your finishes", "Flooring, walls, cabinets and countertop from in-stock swatches"],
+			["The van itself", "Sprinter, Transit or ProMaster, included in the price"],
+			["RVIA certified", "The standard lenders, insurers and campgrounds look for"],
+			["1-year craftsmanship warranty", "We stand behind what we build"],
+			["Financing available", "The van and the build together, or the build on its own"],
+			["Veteran owned", "Built by people who show up"],
+		],
+	}}
+	faqs={[
+		{ q: "What is the year end offer?", a: "Through December 31, we are taking 10% off any Papago build for new clients. On a $190,000 build, that is $19,000." },
+		{ q: "How many build slots are there?", a: "A limited number, open for summer, fall or winter 2027. First come, first served. When they are gone, so is the offer." },
+		{ q: "How do I lock in the 10%?", a: "Receive your initial quote with us by December 31, then put down a $2,500 deposit to hold your slot. Your 10% is locked in." },
+		{ q: "How much does a Papago van cost?", a: "Every Papago is a custom build with the van included, so the price depends on chassis length and how much power, water and off-road equipment you specify. Tell us how you travel and we will give you a real number." },
+		{ q: "Do I need to bring my own van?", a: "No. We source it through dealerships we already work with, and the price includes it. If you already own a Sprinter, Transit or ProMaster, bring it and we will price the build on its own." },
+		{ q: "Can I finance my build?", a: "Yes. We can arrange financing for the van and the build together, or the build on its own." },
+		{ q: "Can we come see the shop?", a: "Please do. Tell us when you are coming and we will walk you through vans being built in Mesa." },
+	]}
+	close={{
+		h2: "Limited Build Slots. Ends December 31.",
+		p: "Tell us how you travel. We will put a real number on your build, with your 10% off.",
+	}}
+/>
