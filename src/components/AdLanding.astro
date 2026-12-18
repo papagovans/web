@@ -254,7 +254,7 @@ const paths = [
 
 		<section class="close">
 			<div class="wrap close-inner">
-				<h2>{close.h2}</h2>
+				<h2>{close.h2.split("\n").map((line, i) => <>{i > 0 && <br />}{line}</>)}</h2>
 				<p>{close.p}</p>
 				<p class="close-pointer">&#8593; Your quote starts with the form at the top of this page.</p>
 			</div>
