@@ -77,6 +77,13 @@ ul { margin: 0; padding: 0; list-style: none; }
 	background: var(--paper); color: var(--ink); border-radius: var(--r-lg);
 	padding: 8px 18px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
 }
+/* HubSpot's embed starts at height 0 and grows once the form reports its size,
+   which shoved the hero copy and the trust bar (layout shift of about 0.07).
+   These hold the space for step one of the form as measured 2026-12-21:
+   433px in the 482px desktop card, 523px in a 375px phone. If step one of the
+   form changes in HubSpot, measure again. */
+.hs-form-frame { min-height: 433px; }
+@media (max-width: 480px) { .hs-form-frame { min-height: 523px; } }
 .form-note { font-size: 13px; color: var(--muted); text-align: center; margin-top: 4px; }
 
 .trust { background: var(--navy); color: #fff; }
