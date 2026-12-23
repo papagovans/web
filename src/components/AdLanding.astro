@@ -302,6 +302,12 @@ const paths = [
 						ending = "&path=research&t=" + encodeURIComponent((Array.isArray(t) ? t : String(t ?? "").split(/[;,]/)).filter(Boolean).join(","));
 					}
 					const user = { email: get("email"), phone_number: get("mobilephone") ?? get("phone"), first_name: get("firstname"), last_name: get("lastname") };
+					/* Owner 2026-12-23: the calendar on /thank-you fills these in instead of
+					   asking again. Kept in this tab's storage, not in the page address. */
+					try {
+						sessionStorage.setItem("booking_details", [["firstName", user.first_name], ["lastName", user.last_name], ["email", user.email]]
+							.filter(([, v]) => v).map(([k, v]) => "&" + k + "=" + encodeURIComponent(v)).join(""));
+					} catch { /* storage blocked: the calendar just asks */ }
 					const eventId = crypto.randomUUID?.() ?? Date.now() + "-" + Math.random().toString(36).slice(2);
 					window.dataLayer = window.dataLayer || [];
 					window.dataLayer.push({ event: "generate_lead", form_name: "landing_page", landing_page: slug, event_id: eventId, user_data: user });
