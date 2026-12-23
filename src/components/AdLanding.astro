@@ -294,7 +294,7 @@ const paths = [
 				Promise.race([read, new Promise((r) => setTimeout(() => r([]), 600))]).catch(() => []).then((values) => {
 					const get = (key) => String((values || []).find((f) => f.name.endsWith("/" + key))?.value ?? "").trim() || undefined;
 					/* Owner 2026-11-03: early, or ready but not driving within a year, is
-					   research. The thank-you page then shows answers, not Rachel's
+					   research. The thank-you page then adds answers under the
 					   calendar. Topic values carry no PII; the page uses them for order. */
 					const stage = get("van_journey_stage");
 					if (stage && (stage === "early_questions" || !/^(Within 6 months|6 to 12 months)$/.test(get("build_timeline") ?? ""))) {
