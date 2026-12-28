@@ -57,23 +57,40 @@ const SITE = "https://papagovans.com";
 			</ul>
 		</div>
 		<script is:inline>
-			/* Name and email from the form (AdLanding.astro), so the calendar does not ask twice. */
-			try {
+			/* Whose calendar (owner 2026-12-28). papagovans.com/api/advisor knows
+			   people already in HubSpot: their own advisor, or Jeremy with an open
+			   deal. New people, or no answer in 3 seconds, keep the advisor HubSpot
+			   was given with the form; none at all means the shared calendar.
+			   Name and email come from the form (AdLanding.astro), so the calendar
+			   does not ask twice. */
+			(async () => {
 				const box = document.querySelector(".meetings-iframe-container");
-				/* The advisor HubSpot was given with the form; none means the shared calendar. */
+				let details = "", advisor = "";
+				try {
+					details = sessionStorage.getItem("booking_details") || "";
+					advisor = sessionStorage.getItem("booking_advisor") || "";
+				} catch { /* storage blocked: the shared calendar just asks */ }
+				const email = new URLSearchParams(details).get("email");
+				if (email) {
+					try {
+						const r = await fetch("https://papagovans.com/api/advisor/", { method: "POST", body: JSON.stringify({ email, pick: advisor }), signal: AbortSignal.timeout(3000) });
+						advisor = (await r.json()).advisor ?? advisor;
+					} catch { /* keep the pick */ }
+				}
+				/* Same list as ADVISOR_CALENDARS in the main site's lib/site.ts. */
 				const own = {
 					rachel: "https://meetings.hubspot.com/rachel-handzlik/click-here-to-access-my-calendar",
 					lexys: "https://meetings.hubspot.com/lexys/scheduling-page",
-				}[sessionStorage.getItem("booking_advisor")];
-				if (own) {
-					box.dataset.src = own + "?embed=true";
-					document.getElementById("more-times").hidden = false;
-				}
-				box.dataset.src += sessionStorage.getItem("booking_details") || "";
-			} catch { /* storage blocked: the calendar just asks */ }
-			const s = document.createElement("script");
-			s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
-			document.body.appendChild(s);
+					jeremy: "https://meetings.hubspot.com/jeremy-piccirillo",
+				}[advisor];
+				if (own) box.dataset.src = own + "?embed=true";
+				if (advisor === "jeremy") document.querySelector("#book-jeremy h2").textContent = "Pick a time with Jeremy, our Director of Client Experience.";
+				else if (own) document.getElementById("more-times").hidden = false;
+				box.dataset.src += details;
+				const s = document.createElement("script");
+				s.src = "https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js";
+				document.body.appendChild(s);
+			})();
 			const q = new URLSearchParams(location.search);
 			if (q.get("path") === "research") {
 				const answers = document.getElementById("answers"), list = answers.querySelector("ul");
