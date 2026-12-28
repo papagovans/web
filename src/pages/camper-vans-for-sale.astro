@@ -1,0 +1,108 @@
+---
+/*
+ * "For sale" search page, drafted 2026-12-28. For Google Ads Core: all of
+ * Camper Vans for Sale, plus the two "for sale" keywords in Transit +
+ * ProMaster. Those searches scored 3 to 5 of 10 on /custom-van-builders,
+ * with landing page experience and ad relevance both below average.
+ *
+ * The visitor is shopping for a van, not a builder, and may expect one on a
+ * lot. The page says "built to order" above the headline, in the first check
+ * and in the first question, so nobody fills in the form expecting stock.
+ *
+ * Price (owner, 2026-12-28): leads with "From $144,295, van included". That is
+ * the McKinley, so the included list and photos show only what a McKinley has:
+ * no lithium, air conditioning or indoor shower. Change it when mckinley.astro
+ * and the ads change.
+ */
+import AdLanding from "../components/AdLanding.astro";
+---
+
+<AdLanding
+	slug="camper-vans-for-sale"
+	title="Camper Vans For Sale From $144,295 | Papago Vans"
+	description="New camper vans for sale from $144,295, van included. Built to order in Mesa, AZ on the Ford Transit, Ram ProMaster or Mercedes Sprinter. RVIA certified."
+	hero={{
+		img: "/lp/tiers/mckinley.webp",
+		alt: "A white Papago camper van on a Ford Transit, side door open, parked in the Arizona desert",
+		eyebrow: "New camper vans, built to order · Mesa, AZ",
+		h1: "Camper Vans\nFor Sale\n*From $144,295*",
+		sub: "A finished camper van on a Ford Transit, Ram ProMaster or Mercedes Sprinter. You choose the layout, and we build it in Mesa, Arizona.",
+		checks: [
+			"Built for you, not picked off a lot",
+			"Van included: $69,295 build + $75,000 Sprinter allowance",
+			"RVIA certified, veteran owned, 4.9 stars, 300+ happy owners",
+		],
+	}}
+	pairs={[
+		{
+			problem: "The camper van on the lot was laid out for somebody else.",
+			solution: "Yours is laid out for you.",
+			body: "Start from one of four proven floor plans or an empty van. You decide the bed, the bathroom, the kitchen and the storage before we build any of it.",
+		},
+		{
+			problem: "You want to know the price before you call.",
+			solution: "It starts at $144,295, van included.",
+			body: "That is a $69,295 build plus a $75,000 Mercedes-Benz Sprinter allowance. On a Ford Transit or Ram ProMaster it starts lower, because those vans cost less.",
+		},
+		{
+			problem: "Buy a used van and you may never know who wired it.",
+			solution: "You know who built this one.",
+			body: "It is RVIA certified and carries our 1-year craftsmanship warranty. When something needs attention, our Service Department in Mesa works on the van we built.",
+		},
+	]}
+	showcaseH2="We turn Transit, ProMaster and Sprinter vans into homes you can drive."
+	photos={[
+		{ img: "/lp/inside/ret-7.webp", alt: "A Ford Transit build: bed across the back, cabinets and counter along the side" },
+		{ img: "/lp/inside/ret-3.webp", alt: "A bed with sunrise pillows, the rear window framing the Arizona desert" },
+		{ img: "/lp/inside/adv-3.webp", alt: "An induction cooktop in a butcher block counter, looking forward to the cab of a Ford Transit" },
+		{ img: "/lp/inside/ret-2.webp", alt: "A made bed across the back of the van under a pine ceiling, rear window open on the view" },
+		{ img: "/lp/inside/adv-2.webp", alt: "Papago's own control panel in a Ram ProMaster build: lights, battery monitor, inverter, water pump and hot water" },
+		{ img: "/lp/inside/adv-4.webp", alt: "A turquoise galley and dinette running the length of a Sprinter, cab seats at the far end" },
+		{ img: "/lp/inside/adv-1.webp", alt: "A Ford Transit build seen through open rear doors: bed on top, gear garage below" },
+		{ img: "/lp/inside/adv-5.webp", alt: "An L-shaped galley with undermount sink and induction cooktop behind the swivelled front seats" },
+	]}
+	reviews={[
+		{ name: "Debi L.", quote: "I was very anxious since I was not in the same state, but they went above and beyond my wildest dreams and created an absolutely stunning van for me." },
+		{ name: "Wendy F.", quote: "We have been 100% happy right from our beginning inquiry phone call to waving goodbye as we drove our newly finished custom van out the driveway." },
+		{ name: "Mike and Melanie", quote: "There is absolutely no way that we could have found a better company to build out our custom dream van to see the USA. Hands down, they're the best in the business. We give our highest recommendation (10+ stars)." },
+	]}
+	included={{
+		h2: "What You Get From $144,295",
+		items: [
+			["The van itself", "$75,000 Sprinter allowance; Transit and ProMaster cost less"],
+			["Full-size memory foam bed", "With a garage underneath for big gear"],
+			["Kitchen", "Butcher block, induction burner, stainless sink, 3 cu ft fridge-freezer"],
+			["Hot water", "Bosch water heater and a rear outdoor shower"],
+			["Cassette toilet", "5 gallons, easy to empty"],
+			["300W of solar", "Feeding dual 200Ah AGM batteries"],
+			["Charges while you drive", "Battery isolator, plus a shore power hookup"],
+			["Evaporative cooler", "Fresair, plus a Maxxair roof fan"],
+			["Swivel front seats", "And an adjustable Lagun table"],
+			["RVIA certified", "The standard lenders, insurers and campgrounds look for"],
+			["1-year craftsmanship warranty", "On everything we build"],
+			["Service Department in Mesa", "Repairs and upgrades from the shop that built it"],
+		],
+	}}
+	faqs={[
+		{ q: "Do you have camper vans for sale right now?", a: "Not on a lot. Every Papago is built to order, so you get the layout and equipment you want instead of settling for what is on a lot." },
+		{ q: "How much does a camper van cost?", a: "Ours start at $144,295 with the van: a $69,295 build plus a $75,000 allowance for a Mercedes-Benz Sprinter. You buy the van direct through one of our dealers. A Ford Transit averages $57,000 and a Ram ProMaster $56,000, so those start lower." },
+		{ q: "What does the starting price not include?", a: "An indoor shower, lithium power, air conditioning and a cabin heater. The indoor shower, lithium power and heater start one model up, at the Zion. We price every add-on with you before you commit." },
+		{ q: "Do you have Ford Transit and Ram ProMaster camper vans for sale?", a: "Yes. We build on the Ford Transit, the Ram ProMaster and the Mercedes-Benz Sprinter. Whichever you choose, the price includes the van." },
+		{ q: "I want a van to live in. Can you build that?", a: "Yes, but plan on more than the starting price. That build is made for long weekends and short trips. Tell us you want to live in the van and we will design and price the bathroom, power, heat and storage for it." },
+		{ q: "Can we finance it?", a: "Yes. We can arrange financing for the van and the build together, or the build on its own." },
+		{ q: "Where are you, and can we visit?", a: "Our shop is in Mesa, Arizona, just outside Phoenix. Tell us when you would like to come and we will walk you through vans being built. We build for owners in other states too." },
+	]}
+	close={{
+		h2: "Get A Real Number On Your Van",
+		p: "Tell us how you travel. We will design the van around it and price it, van included.",
+	}}
+	tier={{
+		name: "McKinley",
+		kicker: "Our starting build",
+		price: "$144,295",
+		split: "$69,295 build + $75,000 Mercedes-Benz Sprinter allowance",
+		copy: "All the essentials for short trips: a real bed, a kitchen, solar and hot water. Three bigger builds go up from here, or start with an empty van and we design it with you.",
+		img: "/lp/tiers/mckinley.webp",
+		alt: "A Papago McKinley build on a Ford Transit in the Arizona desert",
+	}}
+/>
