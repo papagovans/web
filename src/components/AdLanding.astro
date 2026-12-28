@@ -278,6 +278,20 @@ const paths = [
 			   DOM event, carrying the form's id. It never posts the legacy
 			   hsFormCallback window message, which is what this listened for until
 			   2026-09-28, so no Lead or Google conversion fired before then. */
+			/* Owner 2026-12-28: one coin flip decides both the calendar and the
+			   lead's owner. It goes in HubSpot's hidden assigned_advisor field,
+			   which the workflow "LP Form - SDR Round Robin" reads. Same as
+			   pickAdvisor in the main site's HubSpotForm.tsx. */
+			window.addEventListener("hs-form-event:on-ready", (event) => {
+				if (event.detail?.formId !== FORM_ID) return;
+				let pick = Math.random() < 0.5 ? "rachel" : "lexys";
+				try {
+					const kept = sessionStorage.getItem("assigned_advisor");
+					if (kept === "rachel" || kept === "lexys") pick = kept;
+					else sessionStorage.setItem("assigned_advisor", pick);
+				} catch { /* storage blocked: the flip still counts for this form */ }
+				window.HubSpotFormsV4?.getFormFromEvent?.(event)?.setFieldValue?.("0-1/assigned_advisor", pick);
+			});
 			window.addEventListener("hs-form-event:on-submission:success", (event) => {
 				if (event.detail?.formId !== FORM_ID) return;
 				/* Leave only once both tags have had their chance to report: Google
@@ -307,6 +321,9 @@ const paths = [
 					try {
 						sessionStorage.setItem("booking_details", [["firstName", user.first_name], ["lastName", user.last_name], ["email", user.email]]
 							.filter(([, v]) => v).map(([k, v]) => "&" + k + "=" + encodeURIComponent(v)).join(""));
+						/* From what was submitted, not from the pick: if HubSpot did not
+						   get it, the shared calendar shows and its workflow rotates. */
+						sessionStorage.setItem("booking_advisor", get("assigned_advisor") ?? "");
 					} catch { /* storage blocked: the calendar just asks */ }
 					const eventId = crypto.randomUUID?.() ?? Date.now() + "-" + Math.random().toString(36).slice(2);
 					window.dataLayer = window.dataLayer || [];
